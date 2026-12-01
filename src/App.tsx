@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import FlipCard from './modules/FlipCard'
 import heroLogo from './assets/Pink Pixel Cat Komboys Logo.png'
 import pixelCatLogo from './assets/PixelcatLogo.png'
 
@@ -82,18 +83,57 @@ export default function App() {
         </div>
         <div className="team-grid">
           {team.map((member) => (
-            <article className="member-card" key={member.index}>
-              <div className="member-card-top"><span>MEMBER / {member.index}</span><span className="card-cross">✳</span></div>
-              <div className="avatar-placeholder">
-                <div className="avatar-orbit" />
-                <img className="avatar-photo" src={member.avatar} alt={`${member.name}'s GitHub avatar`} loading="lazy" />
-              </div>
-              <div className="member-info">
-                <div><h3>{member.name}</h3><p>{member.role}</p></div>
-                <a href={member.profile} target="_blank" rel="noreferrer" className="member-link">{member.handle} <ArrowUpRight /></a>
-              </div>
-              <div className="member-bottom"><span>VIEW PROFILE</span><span>↗</span></div>
-            </article>
+            <FlipCard
+              key={member.index}
+              className="team-flip"
+              width={320}
+              height={420}
+              radius={14}
+              background="#fff"
+              color="#28121d"
+              shadow
+              shadowColor="#f32d79"
+              shadowOpacity={0.18}
+              tiltMax={8}
+              glareOpacity={0.16}
+              ariaLabel={`Flip card for ${member.name}`}
+              front={
+                <div className="flip-face flip-front">
+                  <div className="flip-top"><span>MEMBER / {member.index}</span><span className="flip-cross">✳</span></div>
+                  <div className="flip-center">
+                    <div className="flip-orbit" />
+                    <img className="flip-photo" src={member.avatar} alt={`${member.name}'s GitHub avatar`} loading="lazy" />
+                  </div>
+                  <div>
+                    <h3 className="flip-name">{member.name}</h3>
+                    <p className="flip-role">{member.role}</p>
+                  </div>
+                  <div className="flip-hint">CLICK / DRAG TO FLIP ↗</div>
+                </div>
+              }
+              back={
+                <div className="flip-face flip-back">
+                  <div className="flip-top"><span>PROFILE / {member.index}</span><span className="flip-cross">✳</span></div>
+                  <div className="flip-center">
+                    <p className="flip-back-label">GITHUB</p>
+                    <h3>{member.handle}</h3>
+                    <p className="flip-bio">Part of the Komboys collective — building good things on the internet.</p>
+                  </div>
+                  <div className="flip-bottom">
+                    <a
+                      href={member.profile}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="member-link"
+                      onPointerDown={(event) => event.stopPropagation()}
+                      onClick={(event) => event.stopPropagation()}
+                    >
+                      View profile <ArrowUpRight />
+                    </a>
+                  </div>
+                </div>
+              }
+            />
           ))}
         </div>
       </section>
