@@ -2,6 +2,7 @@ import { useState } from 'react'
 import FlipCard from './modules/FlipCard'
 import heroLogo from './assets/Pink Pixel Cat Komboys Logo.png'
 import pixelCatLogo from './assets/PixelcatLogo.png'
+import theHi from './assets/thehi.png'
 
 const GITHUB_ORG_URL = 'https://github.com/Komboys'
 
@@ -29,6 +30,30 @@ function ArrowUpRight() {
   return <span aria-hidden="true" className="arrow-up">↗</span>
 }
 
+function GitHubIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.04-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.4 1.24-3.24-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.92 1.24 3.24 0 4.63-2.81 5.65-5.49 5.95.43.37.81 1.1.81 2.22 0 1.6-.01 2.89-.01 3.28 0 .32.22.7.83.58C20.57 22.29 24 17.8 24 12.5 24 5.87 18.63.5 12 .5Z" />
+    </svg>
+  )
+}
+
+function CodeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m8 6-6 6 6 6M16 6l6 6-6 6" />
+    </svg>
+  )
+}
+
+function CubeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 10 9-5M12 12 3 7m9 5v10" />
+    </svg>
+  )
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -51,15 +76,12 @@ export default function App() {
       </header>
 
       <section className="hero" id="top">
-        <div className="hero-topline"><span>INDEPENDENT DEVELOPER COLLECTIVE</span><span>EST. 2026 — ONLINE</span></div>
         <div className="hero-art">
           <img className="hero-logo" src={heroLogo} alt="Komboys — independent developer collective" />
         </div>
         <div className="hero-bottomline">
           <p>A small crew making <span>good things</span> on the internet.</p>
-          <a className="circle-link" href="#about" aria-label="Scroll to about section">↓</a>
         </div>
-        <div className="hero-index">K / 001</div>
       </section>
 
       <section className="intro-section section-shell" id="about">
@@ -78,8 +100,8 @@ export default function App() {
       <section className="team-section section-shell" id="team">
         <div className="section-kicker"><span>02 / THE PEOPLE</span><span>THREE BRAINS, ONE TAB GROUP</span></div>
         <div className="section-heading-row">
-          <h2>The <em>people</em><br/>behind the pixels.</h2>
-          <p>Three collaborators. Different strengths. One shared playground.</p>
+          <h2>Scientist reveal<br/>the <em>boys</em></h2>
+          <img className="team-heading-art" src={theHi} alt="Illustration of a smiling pink cat" />
         </div>
         <div className="team-grid">
           {team.map((member) => (
@@ -87,8 +109,8 @@ export default function App() {
               key={member.index}
               className="team-flip"
               width={320}
-              height={420}
-              radius={14}
+              height={300}
+              radius={18}
               background="#fff"
               color="#28121d"
               shadow
@@ -99,25 +121,55 @@ export default function App() {
               ariaLabel={`Flip card for ${member.name}`}
               front={
                 <div className="flip-face flip-front">
-                  <div className="flip-top"><span>MEMBER / {member.index}</span><span className="flip-cross">✳</span></div>
-                  <div className="flip-center">
-                    <div className="flip-orbit" />
-                    <img className="flip-photo" src={member.avatar} alt={`${member.name}'s GitHub avatar`} loading="lazy" />
+                  <div className="card-top">
+                    <span>MEMBER / {member.index}</span>
+                    <span className="card-slashes"><i/><i/><i/></span>
                   </div>
-                  <div>
-                    <h3 className="flip-name">{member.name}</h3>
-                    <p className="flip-role">{member.role}</p>
+                  <div className="card-main">
+                    <div className="card-avatar">
+                      <span className="card-orbit" />
+                      <img className="card-photo" src={member.avatar} alt={`${member.name}'s GitHub avatar`} loading="lazy" />
+                      <Sparkle className="card-sparkle" />
+                    </div>
+                    <div className="card-identity">
+                      <h3>{member.name}</h3>
+                      <p>{member.role}</p>
+                    </div>
                   </div>
-                  <div className="flip-hint">CLICK / DRAG TO FLIP ↗</div>
+                  <div className="card-bottom">
+                    <div className="card-icons">
+                      <span className="icon-chip"><GitHubIcon /></span>
+                      <span className="icon-chip"><CodeIcon /></span>
+                      <span className="icon-chip"><CubeIcon /></span>
+                    </div>
+                    <div className="card-action">
+                      <div className="card-pixels" aria-hidden="true"><i/><i/><i/><i/></div>
+                      <a
+                        href={member.profile}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="card-arrow"
+                        aria-label={`Open ${member.name}'s GitHub profile`}
+                        onPointerDown={(event) => event.stopPropagation()}
+                        onClick={(event) => event.stopPropagation()}
+                      >
+                        <ArrowUpRight />
+                      </a>
+                    </div>
+                  </div>
                 </div>
               }
               back={
                 <div className="flip-face flip-back">
-                  <div className="flip-top"><span>PROFILE / {member.index}</span><span className="flip-cross">✳</span></div>
-                  <div className="flip-center">
-                    <p className="flip-back-label">GITHUB</p>
-                    <h3>{member.handle}</h3>
-                    <p className="flip-bio">Part of the Komboys collective — building good things on the internet.</p>
+                  <div className="card-top">
+                    <span>PROFILE / {member.index}</span>
+                    <span className="card-slashes"><i/><i/><i/></span>
+                  </div>
+                  <div className="card-main">
+                    <div className="card-identity">
+                      <h3>{member.handle}</h3>
+                      <p>Part of the Komboys collective — building good things on the internet.</p>
+                    </div>
                   </div>
                   <div className="flip-bottom">
                     <a
