@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import FlipCard from './modules/FlipCard'
 import Grainient from './modules/GradientBG'
+import HalftoneReveal from './modules/HalftoneReveal'
+import DecryptedText from './modules/DecryptedText'
 import heroLogo from './assets/Pink Pixel Cat Komboys Logo.png'
 import pixelCatLogo from './assets/PixelcatLogo.png'
 import theHi from './assets/thehi.png'
+import peeking from './assets/peeking.png'
 
 const GITHUB_ORG_URL = 'https://github.com/Komboys'
 
@@ -235,10 +238,35 @@ export default function App() {
         <div className="closing-decoration" aria-hidden="true"><div className="closing-ring"/><Sparkle className="closing-star"/></div>
         <div className="closing-content">
           <p className="mono-label">HAVE AN IDEA?</p>
-          <h2>Let’s make<br/><em>something</em> real.</h2>
+          <h2>
+            <DecryptedText text="Let’s make" animateOn="inViewHover" speed={55} maxIterations={12} sequential scrambleColor="#ffd8e7" />
+            <br/>
+            <em><DecryptedText text="something" animateOn="inViewHover" speed={55} maxIterations={12} sequential scrambleColor="#ffffff" /></em>
+            <DecryptedText text=" real." animateOn="inViewHover" speed={55} maxIterations={12} sequential scrambleColor="#ffd8e7" />
+          </h2>
           <a className="closing-button" href={GITHUB_ORG_URL} target="_blank" rel="noreferrer">Find us on GitHub <ArrowUpRight /></a>
         </div>
         <div className="closing-cat"><CatLogo /></div>
+        <div className="closing-peek" aria-label="Peeking cat">
+          <HalftoneReveal
+            src={peeking}
+            fit="contain"
+            mode="mono"
+            shape="dot"
+            cellSize={5}
+            angle={45}
+            dotScale={0.9}
+            inkColor="#ffd0e2"
+            paperColor="#000000"
+            contrast={1}
+            revealRadius={170}
+            softness={0.7}
+            linger={1.2}
+            wander
+            clickBurst
+            intro
+          />
+        </div>
       </section>
 
       <footer className="site-footer">
