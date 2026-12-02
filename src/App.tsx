@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import FlipCard from './modules/FlipCard'
+import Grainient from './modules/GradientBG'
 import heroLogo from './assets/Pink Pixel Cat Komboys Logo.png'
 import pixelCatLogo from './assets/PixelcatLogo.png'
 import theHi from './assets/thehi.png'
@@ -210,6 +211,27 @@ export default function App() {
       </section>
 
       <section className="closing-section">
+        <div className="closing-bg" aria-hidden="true">
+          <Grainient
+            colors={['#e91668', '#f32d79', '#ff5f9f', '#ffabc9']}
+            type="linear"
+            angle={55}
+            speed={1.4}
+            flow={0.9}
+            scale={0.9}
+            bands={1}
+            softness={0.85}
+            silk={0.3}
+            grainAmount={0.04}
+            grainSize={1}
+            grainAnimated
+            interactive
+            stir={0.9}
+            clickSwirl
+            intro
+            dpr={1.5}
+          />
+        </div>
         <div className="closing-decoration" aria-hidden="true"><div className="closing-ring"/><Sparkle className="closing-star"/></div>
         <div className="closing-content">
           <p className="mono-label">HAVE AN IDEA?</p>
